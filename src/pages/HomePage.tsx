@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Search } from 'lucide-react';
 import ItemCard from '@/components/ItemCard';
 import { archiveItems, collections } from '@/data/mockData';
+import heroBg from '@/assets/hero-bg.jpg';
 
 const HomePage = () => {
   const { t, i18n } = useTranslation();
@@ -24,7 +25,7 @@ const HomePage = () => {
       {/* Hero */}
       <section className="relative overflow-hidden bg-primary py-20 lg:py-28">
         <div className="absolute inset-0 opacity-10">
-          <img src="https://images.unsplash.com/photo-1461360370896-922624d12a74?w=1400&h=600&fit=crop" alt="" className="h-full w-full object-cover" />
+          <img src={heroBg} alt="" className="h-full w-full object-cover" width={1920} height={800} />
         </div>
         <div className="container-app relative z-10 text-center">
           <h1 className="text-3xl md:text-5xl font-bold text-primary-foreground mb-3 leading-tight">
