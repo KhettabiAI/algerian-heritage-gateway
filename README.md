@@ -1,3 +1,3 @@
-# Welcome to your Lovable project
+# Algerian Heritage Gateway
 
 TODO: Document your project here

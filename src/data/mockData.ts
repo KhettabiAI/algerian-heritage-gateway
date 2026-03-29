@@ -1,6 +1,22 @@
 export type ContentType = 'video' | 'audio' | 'image' | 'pdf' | 'text';
 export type AccessLevel = 1 | 2 | 3;
 
+export interface SemanticReference {
+  term: string;
+  uri: string;
+  source: string;
+  type: 'thesaurus' | 'indexing' | 'keyword';
+}
+
+export interface SemanticMetadata {
+  thesaurusLinks: SemanticReference[];
+  indexingTerms: string[];
+  expandedKeywords: string[];
+  heritageDepthAxes: string[];
+  semanticNormalizationNote: string;
+  inquiryPrompts: string[];
+}
+
 export interface ArchiveItem {
   id: string;
   title: string;
@@ -13,8 +29,214 @@ export interface ArchiveItem {
   keywords: string[];
   accessLevel: AccessLevel;
   rightsStatement: string;
+  semanticMetadata: SemanticMetadata;
   collectionId?: string;
 }
+
+type ArchiveItemSeed = Omit<ArchiveItem, 'semanticMetadata'>;
+
+interface SemanticProfile {
+  thesaurusLinks: SemanticReference[];
+  indexingTerms: string[];
+  heritageDepthAxes: string[];
+  inquiryPrompts: string[];
+}
+
+const defaultSemanticProfile: SemanticProfile = {
+  thesaurusLinks: [
+    {
+      term: 'التراث الثقافي الجزائري',
+      uri: 'https://heritage.dz/thesaurus/cultural-heritage',
+      source: 'المكنز الوطني للتراث',
+      type: 'thesaurus',
+    },
+    {
+      term: 'الوصف الأرشيفي الموضوعي',
+      uri: 'https://heritage.dz/indexing/subject-indexing',
+      source: 'دليل التكشيف المؤسسي',
+      type: 'indexing',
+    },
+  ],
+  indexingTerms: ['ذاكرة وطنية', 'توثيق سمعي بصري'],
+  heritageDepthAxes: ['سياق تاريخي', 'سياق مكاني', 'قيمة توثيقية'],
+  inquiryPrompts: [
+    'ما السياق التاريخي الذي ظهرت فيه هذه المادة؟',
+    'كيف ترتبط هذه المادة بمصادر أرشيفية أخرى؟',
+  ],
+};
+
+const semanticProfilesByCategory: Record<string, SemanticProfile> = {
+  'أرشيف تلفزيوني': {
+    thesaurusLinks: [
+      {
+        term: 'البث التلفزيوني التاريخي',
+        uri: 'https://heritage.dz/thesaurus/tv-broadcast',
+        source: 'المكنز الوطني للتراث',
+        type: 'thesaurus',
+      },
+      {
+        term: 'التغطية الإخبارية المرئية',
+        uri: 'https://heritage.dz/indexing/video-news',
+        source: 'دليل التكشيف المؤسسي',
+        type: 'indexing',
+      },
+    ],
+    indexingTerms: ['أرشيف مرئي', 'وثيقة تلفزيونية', 'ذاكرة جماعية'],
+    heritageDepthAxes: ['حدث تاريخي', 'خطاب إعلامي', 'شهود بصريون'],
+    inquiryPrompts: [
+      'ما الحدث الوطني الذي توثقه اللقطة؟',
+      'كيف تغير الخطاب الإعلامي بين تاريخ التسجيل واليوم؟',
+    ],
+  },
+  'أرشيف إذاعي': {
+    thesaurusLinks: [
+      {
+        term: 'البث الإذاعي الوطني',
+        uri: 'https://heritage.dz/thesaurus/radio-broadcast',
+        source: 'المكنز الوطني للتراث',
+        type: 'thesaurus',
+      },
+      {
+        term: 'المقابلات الصوتية',
+        uri: 'https://heritage.dz/indexing/audio-interviews',
+        source: 'دليل التكشيف المؤسسي',
+        type: 'indexing',
+      },
+    ],
+    indexingTerms: ['تراث صوتي', 'شهادة إذاعية', 'أرشيف شفهي'],
+    heritageDepthAxes: ['أداء صوتي', 'سياق إذاعي', 'ذاكرة شفوية'],
+    inquiryPrompts: [
+      'من المتكلم وما موقعه في السياق التاريخي؟',
+      'ما المفاهيم المفتاحية التي تتكرر في الشهادة الصوتية؟',
+    ],
+  },
+  'الموسيقى الشعبية': {
+    thesaurusLinks: [
+      {
+        term: 'الموسيقى التقليدية الجزائرية',
+        uri: 'https://heritage.dz/thesaurus/folk-music',
+        source: 'المكنز الوطني للتراث',
+        type: 'thesaurus',
+      },
+      {
+        term: 'تصنيف الأنماط الإيقاعية',
+        uri: 'https://heritage.dz/indexing/rhythmic-patterns',
+        source: 'دليل التكشيف المؤسسي',
+        type: 'indexing',
+      },
+    ],
+    indexingTerms: ['موروث موسيقي', 'أداء تقليدي', 'هوية جهوية'],
+    heritageDepthAxes: ['هوية ثقافية', 'تناقل شفهي', 'أداء جماعي'],
+    inquiryPrompts: [
+      'ما العنصر الموسيقي المحلي الأكثر بروزاً في التسجيل؟',
+      'كيف يعكس الأداء الخصوصية الثقافية للمنطقة؟',
+    ],
+  },
+  'الموروث الشفهي': {
+    thesaurusLinks: [
+      {
+        term: 'الرواية الشفهية',
+        uri: 'https://heritage.dz/thesaurus/oral-heritage',
+        source: 'المكنز الوطني للتراث',
+        type: 'thesaurus',
+      },
+      {
+        term: 'نصوص متداولة شعبياً',
+        uri: 'https://heritage.dz/indexing/oral-texts',
+        source: 'دليل التكشيف المؤسسي',
+        type: 'indexing',
+      },
+    ],
+    indexingTerms: ['رواة محليون', 'سرد شفهي', 'ممارسة اجتماعية'],
+    heritageDepthAxes: ['الذاكرة الحية', 'استمرارية ثقافية', 'تنوع لغوي'],
+    inquiryPrompts: [
+      'ما البنية السردية التي يحملها النص الشفهي؟',
+      'ما الرابط بين النص والطقوس أو المناسبات المحلية؟',
+    ],
+  },
+  'الوثائق التاريخية': {
+    thesaurusLinks: [
+      {
+        term: 'الوثيقة الرسمية',
+        uri: 'https://heritage.dz/thesaurus/historical-documents',
+        source: 'المكنز الوطني للتراث',
+        type: 'thesaurus',
+      },
+      {
+        term: 'الفهرسة القانونية',
+        uri: 'https://heritage.dz/indexing/legal-records',
+        source: 'دليل التكشيف المؤسسي',
+        type: 'indexing',
+      },
+    ],
+    indexingTerms: ['وثيقة مرجعية', 'سجل إداري', 'أثر قانوني'],
+    heritageDepthAxes: ['قيمة قانونية', 'تأطير مؤسسي', 'سياق سياسي'],
+    inquiryPrompts: [
+      'ما القيمة المرجعية للوثيقة في البحث التاريخي؟',
+      'ما الجهات المؤسسية المرتبطة بإنتاج الوثيقة؟',
+    ],
+  },
+  'الصور الأرشيفية': {
+    thesaurusLinks: [
+      {
+        term: 'التصوير الأرشيفي',
+        uri: 'https://heritage.dz/thesaurus/archive-photography',
+        source: 'المكنز الوطني للتراث',
+        type: 'thesaurus',
+      },
+      {
+        term: 'تحليل المشهد البصري',
+        uri: 'https://heritage.dz/indexing/visual-scene-analysis',
+        source: 'دليل التكشيف المؤسسي',
+        type: 'indexing',
+      },
+    ],
+    indexingTerms: ['شاهد بصري', 'مشهد حضري', 'توثيق فوتوغرافي'],
+    heritageDepthAxes: ['تغير عمراني', 'ملامح اجتماعية', 'دلائل زمنية'],
+    inquiryPrompts: [
+      'ما العناصر البصرية التي تكشف عن المرحلة التاريخية؟',
+      'كيف يمكن ربط الصورة بخرائط أو وثائق موازية؟',
+    ],
+  },
+  'التراث المعماري': {
+    thesaurusLinks: [
+      {
+        term: 'العمارة التقليدية',
+        uri: 'https://heritage.dz/thesaurus/architectural-heritage',
+        source: 'المكنز الوطني للتراث',
+        type: 'thesaurus',
+      },
+      {
+        term: 'تصنيف المكونات المعمارية',
+        uri: 'https://heritage.dz/indexing/architectural-components',
+        source: 'دليل التكشيف المؤسسي',
+        type: 'indexing',
+      },
+    ],
+    indexingTerms: ['نسيج عمراني', 'حفظ عمراني', 'موروث مبني'],
+    heritageDepthAxes: ['طبقات معمارية', 'استعمال اجتماعي', 'قيمة جمالية'],
+    inquiryPrompts: [
+      'ما العناصر المعمارية الأصلية التي ما تزال ظاهرة؟',
+      'كيف يرتبط الموقع المعماري بالتحولات التاريخية للمدينة؟',
+    ],
+  },
+};
+
+const uniqueTerms = (values: string[]) => Array.from(new Set(values));
+
+const buildSemanticMetadata = (item: ArchiveItemSeed): SemanticMetadata => {
+  const profile = semanticProfilesByCategory[item.category] ?? defaultSemanticProfile;
+  const year = item.date.slice(0, 4);
+
+  return {
+    thesaurusLinks: profile.thesaurusLinks,
+    indexingTerms: uniqueTerms([...profile.indexingTerms, ...item.keywords.slice(0, 2)]),
+    expandedKeywords: uniqueTerms([...item.keywords, ...profile.indexingTerms, item.location, item.category]),
+    heritageDepthAxes: uniqueTerms([...profile.heritageDepthAxes, `سياق زمني: ${year}`, `مجال تراثي: ${item.category}`]),
+    semanticNormalizationNote: `تمت مراجعة المصطلحات وتوحيدها وفق قواعد التقنين الدلالي للمؤسسة وربطها بمرجع المكنز للفئة ${item.category} في ${item.location}.`,
+    inquiryPrompts: profile.inquiryPrompts,
+  };
+};
 
 export interface Collection {
   id: string;
@@ -34,7 +256,7 @@ export const collections: Collection[] = [
   { id: 'architecture', nameKey: 'collections.architecturalHeritage', itemCount: 1200, publicPercent: 80, imageUrl: 'https://images.unsplash.com/photo-1539650116574-8efeb43e2750?w=600&h=400&fit=crop' },
 ];
 
-export const archiveItems: ArchiveItem[] = [
+const baseArchiveItems: ArchiveItemSeed[] = [
   {
     id: 'vid-001',
     title: 'حفل موسيقي في قسنطينة 1975',
@@ -232,6 +454,11 @@ export const archiveItems: ArchiveItem[] = [
     collectionId: 'historical',
   },
 ];
+
+export const archiveItems: ArchiveItem[] = baseArchiveItems.map(item => ({
+  ...item,
+  semanticMetadata: buildSemanticMetadata(item),
+}));
 
 export const algerianWilayas = [
   'الجزائر العاصمة', 'وهران', 'قسنطينة', 'عنابة', 'باتنة', 'تيزي وزو',

@@ -116,6 +116,51 @@ const ItemDetailPage = () => {
               <div className="flex justify-between"><dt className="text-muted-foreground">{t('item.region')}</dt><dd>{item.location}</dd></div>
               <div className="flex justify-between"><dt className="text-muted-foreground">{t('item.category')}</dt><dd>{item.category}</dd></div>
               <div><dt className="text-muted-foreground mb-1">{t('item.keywords')}</dt><dd className="flex flex-wrap gap-1">{item.keywords.map(k => <span key={k} className="rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground">{k}</span>)}</dd></div>
+              <div>
+                <dt className="text-muted-foreground mb-1">{t('item.thesaurusLinks')}</dt>
+                <dd className="space-y-2">
+                  {item.semanticMetadata.thesaurusLinks.map(link => (
+                    <a
+                      key={`${link.uri}-${link.term}`}
+                      href={link.uri}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex items-start justify-between gap-2 rounded-md border border-border bg-muted/30 px-2 py-1.5 hover:bg-muted"
+                    >
+                      <span className="text-foreground">{link.term}</span>
+                      <span className="text-xs text-muted-foreground shrink-0">{link.source}</span>
+                    </a>
+                  ))}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-muted-foreground mb-1">{t('item.indexingTerms')}</dt>
+                <dd className="flex flex-wrap gap-1">
+                  {item.semanticMetadata.indexingTerms.map(term => (
+                    <span key={term} className="rounded-full bg-primary/10 px-2 py-0.5 text-xs text-primary">{term}</span>
+                  ))}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-muted-foreground mb-1">{t('item.heritageDepthAxes')}</dt>
+                <dd className="flex flex-wrap gap-1">
+                  {item.semanticMetadata.heritageDepthAxes.map(axis => (
+                    <span key={axis} className="rounded-full bg-accent/20 px-2 py-0.5 text-xs text-accent-foreground">{axis}</span>
+                  ))}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-muted-foreground mb-1">{t('item.semanticNormalizationNote')}</dt>
+                <dd className="text-muted-foreground leading-relaxed">{item.semanticMetadata.semanticNormalizationNote}</dd>
+              </div>
+              <div>
+                <dt className="text-muted-foreground mb-1">{t('item.inquiryPrompts')}</dt>
+                <dd className="space-y-1">
+                  {item.semanticMetadata.inquiryPrompts.map(prompt => (
+                    <p key={prompt} className="rounded-md bg-muted/40 px-2 py-1 text-xs text-foreground">{prompt}</p>
+                  ))}
+                </dd>
+              </div>
             </dl>
             <div className="mt-3"><AccessBadge level={item.accessLevel} /></div>
           </div>

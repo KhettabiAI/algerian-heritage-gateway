@@ -21,7 +21,26 @@ const SearchPage = () => {
 
   const results = useMemo(() => {
     let filtered = archiveItems;
-    if (query) filtered = filtered.filter(i => i.title.includes(query) || i.description.includes(query) || i.keywords.some(k => k.includes(query)));
+    if (query) {
+      filtered = filtered.filter(i => {
+        const q = query.trim();
+        if (!q) return true;
+
+        return (
+          i.title.includes(q) ||
+          i.description.includes(q) ||
+          i.location.includes(q) ||
+          i.category.includes(q) ||
+          i.keywords.some(k => k.includes(q)) ||
+          i.semanticMetadata.indexingTerms.some(term => term.includes(q)) ||
+          i.semanticMetadata.expandedKeywords.some(keyword => keyword.includes(q)) ||
+          i.semanticMetadata.heritageDepthAxes.some(axis => axis.includes(q)) ||
+          i.semanticMetadata.inquiryPrompts.some(prompt => prompt.includes(q)) ||
+          i.semanticMetadata.semanticNormalizationNote.includes(q) ||
+          i.semanticMetadata.thesaurusLinks.some(link => link.term.includes(q) || link.source.includes(q))
+        );
+      });
+    }
     if (contentTypes.length) filtered = filtered.filter(i => contentTypes.includes(i.contentType));
     if (accessLevel) filtered = filtered.filter(i => i.accessLevel === accessLevel);
     if (region) filtered = filtered.filter(i => i.location === region);

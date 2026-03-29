@@ -31,6 +31,14 @@ const AdminPage = () => {
     rejected: { label: t('admin.rejected'), icon: XCircle, className: 'text-danger' },
   };
 
+  const semanticChecklist = [
+    t('admin.semanticFieldThesaurus'),
+    t('admin.semanticFieldIndexing'),
+    t('admin.semanticFieldKeywords'),
+    t('admin.semanticFieldDepth'),
+    t('admin.semanticFieldPrompts'),
+  ];
+
   return (
     <div className="container-app py-8">
       <div className="flex gap-6">
@@ -58,6 +66,20 @@ const AdminPage = () => {
                 <div className="text-sm text-muted-foreground mt-1">{stat.label}</div>
               </div>
             ))}
+          </div>
+
+          <div className="rounded-lg border border-border bg-card p-5 shadow-card mb-8">
+            <h2 className="font-bold text-foreground mb-2">{t('admin.semanticCurationTitle')}</h2>
+            <p className="text-sm text-muted-foreground mb-4">{t('admin.semanticCurationDescription')}</p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {semanticChecklist.map(field => (
+                <div key={field} className="flex items-start gap-2 rounded-md border border-border bg-muted/30 px-3 py-2">
+                  <CheckCircle className="h-4 w-4 text-success shrink-0 mt-0.5" />
+                  <span className="text-sm text-foreground">{field}</span>
+                </div>
+              ))}
+            </div>
+            <p className="text-xs text-muted-foreground mt-4">{t('admin.semanticCurationHint')}</p>
           </div>
 
           {/* Requests Table */}
