@@ -56,18 +56,18 @@ const AboutPage = () => {
             <tbody className="divide-y divide-border bg-card">
               <tr>
                 <td className="px-4 py-3"><span className="inline-block rounded-full bg-success px-3 py-1 text-xs font-medium text-success-foreground">{t('accessLevels.public')}</span></td>
-                <td className="px-4 py-3 text-muted-foreground">لا تسجيل مطلوب</td>
-                <td className="px-4 py-3 text-muted-foreground">مقاطع قصيرة، صور مختارة، ملخصات</td>
+                <td className="px-4 py-3 text-muted-foreground">{t('about.publicCondition')}</td>
+                <td className="px-4 py-3 text-muted-foreground">{t('about.publicScope')}</td>
               </tr>
               <tr>
                 <td className="px-4 py-3"><span className="inline-block rounded-full bg-warning px-3 py-1 text-xs font-medium text-warning-foreground">{t('accessLevels.registered')}</span></td>
-                <td className="px-4 py-3 text-muted-foreground">تسجيل مجاني</td>
-                <td className="px-4 py-3 text-muted-foreground">مقاطع أطول، وثائق PDF، ملفات صوتية</td>
+                <td className="px-4 py-3 text-muted-foreground">{t('about.registeredCondition')}</td>
+                <td className="px-4 py-3 text-muted-foreground">{t('about.registeredScope')}</td>
               </tr>
               <tr>
                 <td className="px-4 py-3"><span className="inline-block rounded-full bg-danger px-3 py-1 text-xs font-medium text-danger-foreground">{t('accessLevels.restricted')}</span></td>
-                <td className="px-4 py-3 text-muted-foreground">طلب رسمي</td>
-                <td className="px-4 py-3 text-muted-foreground">أرشيف حساس، نسخ أصلية عالية الدقة</td>
+                <td className="px-4 py-3 text-muted-foreground">{t('about.restrictedCondition')}</td>
+                <td className="px-4 py-3 text-muted-foreground">{t('about.restrictedScope')}</td>
               </tr>
             </tbody>
           </table>
@@ -78,10 +78,10 @@ const AboutPage = () => {
       <section>
         <h2 className="text-xl font-bold text-foreground mb-4">{t('about.partners')}</h2>
         <div className="flex flex-wrap items-center justify-center gap-8 rounded-lg border border-border bg-card p-8">
-          <span className="text-lg font-semibold text-muted-foreground">UNESCO</span>
-          <span className="text-lg font-semibold text-muted-foreground">وزارة الثقافة الجزائرية</span>
-          <span className="text-lg font-semibold text-muted-foreground">جامعة الجزائر</span>
-          <span className="text-lg font-semibold text-muted-foreground">جامعة قسنطينة</span>
+          <span className="text-lg font-semibold text-muted-foreground">{t('about.partner1')}</span>
+          <span className="text-lg font-semibold text-muted-foreground">{t('about.partner2')}</span>
+          <span className="text-lg font-semibold text-muted-foreground">{t('about.partner3')}</span>
+          <span className="text-lg font-semibold text-muted-foreground">{t('about.partner4')}</span>
         </div>
       </section>
     </div>

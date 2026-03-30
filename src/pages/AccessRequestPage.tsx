@@ -47,6 +47,22 @@ const AccessRequestPage = () => {
           </select>
         </div>
         <div>
+          <label className="block text-sm font-medium text-foreground mb-1">{t('accessRequest.usageType')}</label>
+          <select className="w-full rounded-lg border border-border bg-card px-4 py-2.5 text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30">
+            <option>{t('accessRequest.academicResearch')}</option>
+            <option>{t('accessRequest.culturalProduction')}</option>
+            <option>{t('accessRequest.mediaDocumentation')}</option>
+          </select>
+        </div>
+        <div>
+          <label className="block text-sm font-medium text-foreground mb-1">{t('accessRequest.sensitivityLevel')}</label>
+          <select className="w-full rounded-lg border border-border bg-card px-4 py-2.5 text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30">
+            <option>{t('accessRequest.lowSensitivity')}</option>
+            <option>{t('accessRequest.mediumSensitivity')}</option>
+            <option>{t('accessRequest.highSensitivity')}</option>
+          </select>
+        </div>
+        <div>
           <label className="block text-sm font-medium text-foreground mb-1">{t('accessRequest.purpose')} *</label>
           <textarea required rows={4} className="w-full rounded-lg border border-border bg-card px-4 py-2.5 text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none" />
         </div>
@@ -57,6 +73,10 @@ const AccessRequestPage = () => {
         <label className="flex items-center gap-2 text-sm text-foreground cursor-pointer">
           <input type="checkbox" required className="rounded accent-primary" />
           {t('accessRequest.acceptTerms')} *
+        </label>
+        <label className="flex items-center gap-2 text-sm text-foreground cursor-pointer">
+          <input type="checkbox" required className="rounded accent-primary" />
+          {t('accessRequest.citationCommitment')} *
         </label>
         <button type="submit" className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground hover:bg-primary/90 transition-colors">
           <Send className="h-4 w-4" />

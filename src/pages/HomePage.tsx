@@ -2,16 +2,30 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Search } from 'lucide-react';
 import ItemCard from '@/components/ItemCard';
-import { archiveItems, collections } from '@/data/mockData';
+import { archiveItems, collections, archivalCenters } from '@/data/mockData';
 import heroBg from '@/assets/hero-bg.jpg';
 
 const HomePage = () => {
   const { t, i18n } = useTranslation();
   const isRTL = i18n.language === 'ar';
   const Arrow = isRTL ? ArrowLeft : ArrowRight;
-  const featuredItems = archiveItems.slice(0, 4);
   const latestItems = archiveItems.slice(0, 8);
   const featuredCollections = collections.slice(0, 4);
+
+  const architectureBlocks = [
+    {
+      title: t('sections.architectureLocal'),
+      description: t('sections.architectureLocalDesc'),
+    },
+    {
+      title: t('sections.architectureIntelligence'),
+      description: t('sections.architectureIntelligenceDesc'),
+    },
+    {
+      title: t('sections.architectureInterface'),
+      description: t('sections.architectureInterfaceDesc'),
+    },
+  ];
 
   const stats = [
     { value: '12,400', label: t('stats.videoHours') },
@@ -89,14 +103,30 @@ const HomePage = () => {
         </div>
       </section>
 
+      {/* Architecture */}
+      <section className="container-app py-12">
+        <h2 className="text-2xl font-bold text-foreground mb-6">{t('sections.architectureTitle')}</h2>
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          {architectureBlocks.map((block) => (
+            <article key={block.title} className="rounded-lg border border-border bg-card p-5 shadow-card">
+              <h3 className="font-semibold text-foreground mb-2">{block.title}</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">{block.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
       {/* Institutional Banner */}
       <section className="bg-primary/5 border-y border-border">
         <div className="container-app py-10 text-center">
           <p className="text-foreground font-medium text-lg mb-6">{t('sections.institutionalBanner')}</p>
-          <div className="flex items-center justify-center gap-8 opacity-50">
-            <span className="text-sm font-semibold text-muted-foreground">UNESCO</span>
-            <span className="text-sm font-semibold text-muted-foreground">وزارة الثقافة</span>
-            <span className="text-sm font-semibold text-muted-foreground">جامعة الجزائر</span>
+          <p className="text-sm text-muted-foreground mb-3">{t('sections.regionalCenters')}</p>
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            {archivalCenters.map(center => (
+              <span key={center.code} className="rounded-full border border-border bg-card px-3 py-1 text-xs text-foreground">
+                {t(`centers.${center.code}`)}
+              </span>
+            ))}
           </div>
         </div>
       </section>

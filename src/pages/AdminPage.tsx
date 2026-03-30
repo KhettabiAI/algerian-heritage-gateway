@@ -37,6 +37,17 @@ const AdminPage = () => {
     t('admin.semanticFieldKeywords'),
     t('admin.semanticFieldDepth'),
     t('admin.semanticFieldPrompts'),
+    t('admin.semanticFieldIsadg'),
+    t('admin.semanticFieldDublinCore'),
+    t('admin.semanticFieldCitation'),
+    t('admin.semanticFieldLinks'),
+  ];
+
+  const standardsStats = [
+    { label: t('admin.isadgCoverage'), value: '82%' },
+    { label: t('admin.dublinCoreCoverage'), value: '79%' },
+    { label: t('admin.isoCitationCoverage'), value: '74%' },
+    { label: t('admin.crossCenterCoverage'), value: '69%' },
   ];
 
   return (
@@ -80,6 +91,18 @@ const AdminPage = () => {
               ))}
             </div>
             <p className="text-xs text-muted-foreground mt-4">{t('admin.semanticCurationHint')}</p>
+          </div>
+
+          <div className="rounded-lg border border-border bg-card p-5 shadow-card mb-8">
+            <h2 className="font-bold text-foreground mb-4">{t('admin.standardsCompliance')}</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              {standardsStats.map((metric) => (
+                <div key={metric.label} className="rounded-md border border-border bg-muted/30 px-3 py-2">
+                  <p className="text-xs text-muted-foreground">{metric.label}</p>
+                  <p className="text-lg font-bold text-foreground mt-1">{metric.value}</p>
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* Requests Table */}
