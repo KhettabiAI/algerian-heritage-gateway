@@ -96,10 +96,10 @@ const HomePage = () => {
           <img src={heroBg} alt="" className="h-full w-full object-cover" width={1920} height={800} />
         </div>
         <div className="container-app relative z-10 text-center max-w-4xl mx-auto">
-          {/* Startup UVP Pill */}
+          {/* Mission Tagline Pill */}
           <div className="inline-flex items-center gap-2 rounded-full bg-accent/20 border border-accent/30 px-4 py-1.5 text-xs font-semibold text-accent mb-6 backdrop-blur-md">
             <Sparkles className="h-4 w-4" />
-            <span>{t('about.uvpTag')}: {t('about.uvpShortSentence')}</span>
+            <span>{t('about.heroPill')}</span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-primary-foreground mb-4 leading-tight tracking-tight">
@@ -157,7 +157,7 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* 6 Catégories Officielles (Axe Bibliothéconomie) */}
+      {/* 6 Catégories Principales */}
       <section className="container-app">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
@@ -238,7 +238,7 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* Pour qui est cette plateforme ? (Axe Startup A) */}
+      {/* Pour qui est cette plateforme ? */}
       <section className="container-app">
         <div className="rounded-3xl border border-border bg-card p-8 md:p-12 shadow-card space-y-8">
           <div className="text-center max-w-2xl mx-auto space-y-2">

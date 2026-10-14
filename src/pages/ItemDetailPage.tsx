@@ -253,7 +253,7 @@ const ItemDetailPage = () => {
             </div>
           )}
 
-          {/* Notice Documentaire Structurée (Bibliothéconomie) */}
+          {/* Notice Documentaire Structurée */}
           <div className="rounded-2xl border border-border bg-card p-6 shadow-card space-y-6">
             <div className="border-b border-border pb-4 flex items-center justify-between">
               <div>
@@ -333,7 +333,7 @@ const ItemDetailPage = () => {
             </div>
           </div>
 
-          {/* Sources et Références Bibliographiques (Bibliothéconomie Axe D) */}
+          {/* Sources et Références Bibliographiques */}
           <div className="rounded-2xl border-2 border-primary/30 bg-primary/5 p-6 shadow-card space-y-4">
             <div className="flex items-center justify-between border-b border-primary/20 pb-3">
               <h3 className="font-bold text-foreground text-lg flex items-center gap-2">

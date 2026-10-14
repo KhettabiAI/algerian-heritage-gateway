@@ -472,7 +472,7 @@ export const collections: Collection[] = [
 ];
 
 const baseArchiveItems: ArchiveItemSeed[] = [
-  // 1. Fort de Santa Cruz (Exemple direct de la consigne)
+  // 1. Fort de Santa Cruz
   {
     id: 'fort-santa-cruz',
     title: 'حصن سانتا كروز (Fort de Santa Cruz)',
