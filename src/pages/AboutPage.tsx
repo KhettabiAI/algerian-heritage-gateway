@@ -342,7 +342,7 @@ const AboutPage = () => {
             </ul>
           </div>
 
-          {/* Services Professionnels B2B / B2G */}
+          {/* Services & Solutions Institutionnels */}
           <div className="rounded-2xl border-2 border-primary bg-primary/5 p-6 md:p-8 space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-bold text-foreground flex items-center gap-2">
