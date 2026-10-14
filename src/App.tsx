@@ -11,6 +11,8 @@ import CollectionsPage from "./pages/CollectionsPage";
 import AccessRequestPage from "./pages/AccessRequestPage";
 import AboutPage from "./pages/AboutPage";
 import AdminPage from "./pages/AdminPage";
+import FavoritesPage from "./pages/FavoritesPage";
+import ProposeHeritagePage from "./pages/ProposeHeritagePage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -30,6 +32,8 @@ const App = () => (
             <Route path="/access-request" element={<AccessRequestPage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/admin" element={<AdminPage />} />
+            <Route path="/favorites" element={<FavoritesPage />} />
+            <Route path="/propose" element={<ProposeHeritagePage />} />
           </Route>
           <Route path="*" element={<NotFound />} />
         </Routes>
