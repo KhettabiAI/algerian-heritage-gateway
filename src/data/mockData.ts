@@ -488,7 +488,7 @@ const baseArchiveItems: ArchiveItemSeed[] = [
     historicalPeriod: 'العصر الحديث — الاحتلال الإسباني (1577 - 1604 م)',
     historicalPeriodId: 'spanish',
     keywords: ['وهران', 'عمارة عسكرية', 'العهد الإسباني', 'تحصينات', 'تراث معماري', 'المرجاجو', 'المرسى الكبير'],
-    accessLevel: 1,
+    accessLevel: 3,
     rightsStatement: 'متاح للعموم وللبحث الأكاديمي مع إلزامية ذكر المصدر',
     collectionId: 'architecture',
     sources: [
@@ -592,7 +592,7 @@ const baseArchiveItems: ArchiveItemSeed[] = [
     historicalPeriod: 'عصور ما قبل التاريخ — العصر الحجري الحديث (6000 ق.م)',
     historicalPeriodId: 'prehistory',
     keywords: ['طاسيلي ناجر', 'جانت', 'رسوم صخرية', 'ما قبل التاريخ', 'الصحراء الكبرى', 'محمية المحيط الحيوي', 'يونسكو'],
-    accessLevel: 1,
+    accessLevel: 3,
     rightsStatement: 'تراث عالمي مزدوج (ثقافي وطبيعي) ومحمية محيط حيوي — يونسكو 1982',
     collectionId: 'natural',
     sources: [
@@ -648,7 +648,7 @@ const baseArchiveItems: ArchiveItemSeed[] = [
     historicalPeriod: 'العهد العثماني والإسلامي الوسيط (القرن 16 - 19 م)',
     historicalPeriodId: 'ottoman',
     keywords: ['قصبة الجزائر', 'الجزائر العاصمة', 'عمارة عثمانية', 'قصر الرياس', 'جامع كتشاوة', 'مدينة عتيقة', 'يونسكو'],
-    accessLevel: 1,
+    accessLevel: 2,
     rightsStatement: 'مصنفة قطاعاً محفوظاً وموقع تراث عالمي — يونسكو 1992',
     collectionId: 'architecture',
     sources: [
@@ -808,7 +808,7 @@ const baseArchiveItems: ArchiveItemSeed[] = [
     historicalPeriod: 'العهد العثماني والإسلامي الوسيط (القرن 17 م)',
     historicalPeriodId: 'ottoman',
     keywords: ['قسنطينة', 'نحاس', 'ديناندري', 'صناعة تقليدية', 'نقش يدوي', 'سوق الغزال', 'حرف تقليدية'],
-    accessLevel: 1,
+    accessLevel: 2,
     rightsStatement: 'تراث حرفي محمي وطنياً — وزارة السياحة والصناعة التقليدية',
     collectionId: 'crafts',
     sources: [
@@ -949,7 +949,7 @@ const baseArchiveItems: ArchiveItemSeed[] = [
     historicalPeriod: 'العصر الإسلامي الوسيط — القرن الحادي عشر (1053 م)',
     historicalPeriodId: 'medieval_islamic',
     keywords: ['ميزاب', 'غرداية', 'قصور', 'عمارة تقليدية', 'واحات', 'توزيع المياه', 'إباضية', 'يونسكو'],
-    accessLevel: 1,
+    accessLevel: 2,
     rightsStatement: 'موقع مصنف في قائمة التراث العالمي لليونسكو منذ 1982',
     collectionId: 'architecture',
     sources: [
@@ -1052,7 +1052,7 @@ const baseArchiveItems: ArchiveItemSeed[] = [
     historicalPeriod: 'العصر المعاصر — استرجاع السيادة الوطنية (1962 م)',
     historicalPeriodId: 'modern_contemporary',
     keywords: ['استقلال', 'السيادة الوطنية', 'الثورة التحريرية', 'الجزائر 1962', 'وثائق تاريخية', 'أرشيف وطني'],
-    accessLevel: 1,
+    accessLevel: 3,
     rightsStatement: 'متاح للعموم وللباحثين مع حفظ حقوق الأرشيف الوطني الجزائري',
     collectionId: 'historical',
     sources: [

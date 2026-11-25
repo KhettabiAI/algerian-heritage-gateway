@@ -10,6 +10,7 @@ import {
   Clock,
   RotateCcw,
   Sparkles,
+  Lock,
 } from 'lucide-react';
 import ItemCard from '@/components/ItemCard';
 import {
@@ -18,6 +19,7 @@ import {
   heritageCategories,
   historicalPeriods,
   type HeritageCategory,
+  type AccessLevel,
 } from '@/data/mockData';
 import { useFavorites } from '@/hooks/useFavorites';
 
@@ -35,6 +37,7 @@ const SearchPage = () => {
   const [selectedPeriod, setSelectedPeriod] = useState(searchParams.get('period') || '');
   const [selectedKeyword, setSelectedKeyword] = useState(searchParams.get('keyword') || '');
   const [onlyFavorites, setOnlyFavorites] = useState(searchParams.get('fav') === 'true');
+  const [accessLevel, setAccessLevel] = useState<AccessLevel | null>(null);
   const [sortBy, setSortBy] = useState('relevance');
 
   useEffect(() => {
@@ -58,6 +61,7 @@ const SearchPage = () => {
     setSelectedPeriod('');
     setSelectedKeyword('');
     setOnlyFavorites(false);
+    setAccessLevel(null);
     setSearchParams({});
   };
 
@@ -117,6 +121,11 @@ const SearchPage = () => {
       filtered = filtered.filter(item => item.keywords.includes(selectedKeyword));
     }
 
+    // Filter: Access level
+    if (accessLevel) {
+      filtered = filtered.filter(item => item.accessLevel === accessLevel);
+    }
+
     // Filter: Only Favorites
     if (onlyFavorites) {
       filtered = filtered.filter(item => favorites.includes(item.id));
@@ -137,6 +146,7 @@ const SearchPage = () => {
     selectedPeriod,
     selectedKeyword,
     onlyFavorites,
+    accessLevel,
     sortBy,
     favorites,
   ]);
@@ -146,6 +156,7 @@ const SearchPage = () => {
     (selectedCategory ? 1 : 0) +
     (selectedPeriod ? 1 : 0) +
     (selectedKeyword ? 1 : 0) +
+    (accessLevel ? 1 : 0) +
     (onlyFavorites ? 1 : 0);
 
   // Quick preset test from recommendation: Wilaya: Oran + Type: Patrimoine architectural
@@ -249,6 +260,34 @@ const SearchPage = () => {
             </option>
           ))}
         </select>
+      </div>
+
+      {/* Access Level Filter */}
+      <div>
+        <label className="block text-xs font-bold text-foreground mb-2 flex items-center gap-1.5">
+          <Lock className="h-3.5 w-3.5 text-primary" />
+          {t('search.accessLevel')}
+        </label>
+        <div className="space-y-1.5">
+          {([null, 1, 2, 3] as (AccessLevel | null)[]).map(level => (
+            <label key={String(level)} className="flex items-center gap-2 text-sm text-foreground cursor-pointer">
+              <input
+                type="radio"
+                name="access"
+                checked={accessLevel === level}
+                onChange={() => setAccessLevel(level)}
+                className="accent-primary"
+              />
+              {level === null
+                ? t('search.all')
+                : level === 1
+                  ? t('accessLevels.public')
+                  : level === 2
+                    ? t('accessLevels.registered')
+                    : t('accessLevels.restricted')}
+            </label>
+          ))}
+        </div>
       </div>
 
       {/* Keyword Filter */}
