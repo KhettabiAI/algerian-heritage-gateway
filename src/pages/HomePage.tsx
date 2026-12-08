@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Search } from 'lucide-react';
 import ItemCard from '@/components/ItemCard';
-import { archiveItems, collections, archivalCenters } from '@/data/mockData';
+import { archiveItems, collections } from '@/data/mockData';
 import heroBg from '@/assets/hero-bg.jpg';
 
 const HomePage = () => {
@@ -113,21 +113,6 @@ const HomePage = () => {
               <p className="text-sm text-muted-foreground leading-relaxed">{block.description}</p>
             </article>
           ))}
-        </div>
-      </section>
-
-      {/* Institutional Banner */}
-      <section className="bg-primary/5 border-y border-border">
-        <div className="container-app py-10 text-center">
-          <p className="text-foreground font-medium text-lg mb-6">{t('sections.institutionalBanner')}</p>
-          <p className="text-sm text-muted-foreground mb-3">{t('sections.regionalCenters')}</p>
-          <div className="flex flex-wrap items-center justify-center gap-2">
-            {archivalCenters.map(center => (
-              <span key={center.code} className="rounded-full border border-border bg-card px-3 py-1 text-xs text-foreground">
-                {t(`centers.${center.code}`)}
-              </span>
-            ))}
-          </div>
         </div>
       </section>
     </div>

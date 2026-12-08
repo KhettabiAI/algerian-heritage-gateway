@@ -25,7 +25,6 @@
   "sections": {
     "featuredCollections": "Tigejda yettwafernen",
     "latestAdditions": "Timerna timaynuṭin",
-    "institutionalBanner": "Athar d talɣut taɣelnawt i tuqqna gar yimrawen imnaḍanen d umdu n yimetadatan n uɣbar.",
     "items": "iferdas",
     "publicPercent": "i yal yiwen",
     "architectureTitle": "Talɣut n tedduri n usentel",
@@ -34,9 +33,7 @@
     "architectureIntelligence": "Aswir alemmas: amsedday n tuqqna tasemantikt",
     "architectureIntelligenceDesc": "Aḥebsi amdu n yimetadatan yettuqqna gar yiferdas i mṣaban deg unamek gar yimrawen.",
     "architectureInterface": "Aswir n umecwar: agrudem amdu",
-    "architectureInterfaceDesc": "Anadi afidral, asneflis ISO 690, d usnirem s yiɣewwaṛen n tmusni.",
-    "regionalCenters": "Imrawen imnaḍanen yettwaqnen",
-    "federationCoverage": "Taɣawsa n tuqqna gar yimrawen"
+    "architectureInterfaceDesc": "Anadi afidral, asneflis ISO 690, d usnirem s yiɣewwaṛen n tmusni."
   },
   "search": {
     "title": "Anadi d usnirem",

@@ -25,7 +25,6 @@
   "sections": {
     "featuredCollections": "مجموعات مختارة",
     "latestAdditions": "آخر الإضافات",
-    "institutionalBanner": "أثر منصة وطنية موحدة لربط المراكز الجهوية وتكامل الميتا-داتا الأرشيفية",
     "items": "عنصر",
     "publicPercent": "متاح للعموم",
     "architectureTitle": "البنية الوظيفية للمنصة",
@@ -34,9 +33,7 @@
     "architectureIntelligence": "المستوى المركزي: محرك الربط الدلالي",
     "architectureIntelligenceDesc": "خزان ميتا-داتا موحد يربط الأصول المتقاربة مفاهيميًا بين المراكز.",
     "architectureInterface": "المستوى الخدمي: واجهة الإتاحة الموحدة",
-    "architectureInterfaceDesc": "بحث فيدرالي، استشهاد آلي ISO 690، وتصفح عبر علاقات معرفية بدل القوائم الجامدة.",
-    "regionalCenters": "المراكز الجهوية المرتبطة",
-    "federationCoverage": "تغطية ربط بين المراكز"
+    "architectureInterfaceDesc": "بحث فيدرالي، استشهاد آلي ISO 690، وتصفح عبر علاقات معرفية بدل القوائم الجامدة."
   },
   "search": {
     "title": "البحث والاستكشاف",

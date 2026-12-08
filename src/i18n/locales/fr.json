@@ -25,7 +25,6 @@
   "sections": {
     "featuredCollections": "Collections en vedette",
     "latestAdditions": "Derniers ajouts",
-    "institutionalBanner": "Athar est une plateforme nationale unifiée pour relier les centres régionaux et intégrer les métadonnées archivistiques.",
     "items": "éléments",
     "publicPercent": "accessible au public",
     "architectureTitle": "Architecture fonctionnelle de la plateforme",
@@ -34,9 +33,7 @@
     "architectureIntelligence": "Niveau central : moteur de liaison sémantique",
     "architectureIntelligenceDesc": "Un entrepôt de métadonnées relie automatiquement les ressources conceptuellement proches entre centres.",
     "architectureInterface": "Niveau service : interface unifiée",
-    "architectureInterfaceDesc": "Recherche fédérée, citation ISO 690 et navigation par relations de connaissance.",
-    "regionalCenters": "Centres régionaux connectés",
-    "federationCoverage": "Couverture inter-centres"
+    "architectureInterfaceDesc": "Recherche fédérée, citation ISO 690 et navigation par relations de connaissance."
   },
   "search": {
     "title": "Recherche et exploration",
