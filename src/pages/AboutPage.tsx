@@ -44,7 +44,6 @@ const AboutPage = () => {
 
   const comparisonRows = [
     { dimension: t('about.compRow1Dim'), current: t('about.compRow1Current'), athar: t('about.compRow1Athar') },
-    { dimension: t('about.compRow2Dim'), current: t('about.compRow2Current'), athar: t('about.compRow2Athar') },
     { dimension: t('about.compRow3Dim'), current: t('about.compRow3Current'), athar: t('about.compRow3Athar') },
     { dimension: t('about.compRow4Dim'), current: t('about.compRow4Current'), athar: t('about.compRow4Athar') },
     { dimension: t('about.compRow5Dim'), current: t('about.compRow5Current'), athar: t('about.compRow5Athar') },

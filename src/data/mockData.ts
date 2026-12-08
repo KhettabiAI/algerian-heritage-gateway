@@ -17,14 +17,6 @@ export interface SemanticMetadata {
   inquiryPrompts: string[];
 }
 
-export type CenterCode = 'ALG' | 'CST' | 'ORN' | 'OUA' | 'BCH';
-
-export interface SourceInstitution {
-  code: CenterCode;
-  name: string;
-  wilaya: string;
-}
-
 export interface IsadgMetadata {
   referenceCode: string;
   levelOfDescription: 'fonds' | 'series' | 'file' | 'item';
@@ -56,7 +48,6 @@ export interface OntologyTag {
 export interface LinkedAsset {
   targetItemId: string;
   relationshipType: 'related' | 'same-as' | 'part-of' | 'version-of';
-  sourceCenterCode?: CenterCode;
   confidence: number;
 }
 
@@ -69,20 +60,6 @@ export interface IdentitySymbolism {
 export interface IsoCitation {
   standard: 'ISO 690:2021';
   formatted: string;
-}
-
-export interface InstitutionalCrossLink {
-  linkedCenterCode: CenterCode;
-  linkedItemId: string;
-  relationshipNote: string;
-}
-
-export interface InstitutionalMetadata {
-  sourceInstitution: SourceInstitution;
-  providerCatalogId: string;
-  crossCenterLinks: InstitutionalCrossLink[];
-  rightsHolder: string;
-  licenseUri?: string;
 }
 
 export interface ArchiveItem {
@@ -105,7 +82,6 @@ export interface ArchiveItem {
   linkedAssets?: LinkedAsset[];
   identitySymbolism?: IdentitySymbolism;
   isoCitation?: IsoCitation;
-  institutional?: InstitutionalMetadata;
 }
 
 type ArchiveItemSeed = Omit<ArchiveItem, 'semanticMetadata'>;
@@ -319,47 +295,8 @@ export interface Collection {
   itemCount: number;
   publicPercent: number;
   imageUrl: string;
-  centerCoverage: CenterCode[];
   semanticLinkDensity: number;
 }
-
-export const archivalCenters: SourceInstitution[] = [
-  { code: 'ALG', name: 'مركز المحفوظات الوطنية - الجزائر العاصمة', wilaya: 'الجزائر العاصمة' },
-  { code: 'CST', name: 'المركز الجهوي للمحفوظات - قسنطينة', wilaya: 'قسنطينة' },
-  { code: 'ORN', name: 'المركز الجهوي للمحفوظات - وهران', wilaya: 'وهران' },
-  { code: 'OUA', name: 'المركز الجهوي للمحفوظات - ورقلة', wilaya: 'ورقلة' },
-  { code: 'BCH', name: 'المركز الجهوي للمحفوظات - بشار', wilaya: 'بشار' },
-];
-
-const centersByCode: Record<CenterCode, SourceInstitution> = archivalCenters.reduce((acc, center) => {
-  acc[center.code] = center;
-  return acc;
-}, {} as Record<CenterCode, SourceInstitution>);
-
-const centerByWilaya: Record<string, CenterCode> = {
-  'الجزائر العاصمة': 'ALG',
-  'قسنطينة': 'CST',
-  'وهران': 'ORN',
-  'ورقلة': 'OUA',
-  'بشار': 'BCH',
-  'عنابة': 'CST',
-  'باتنة': 'CST',
-  'تيزي وزو': 'CST',
-  'سطيف': 'CST',
-  'بجاية': 'CST',
-  'غرداية': 'OUA',
-  'بسكرة': 'OUA',
-  'الجلفة': 'OUA',
-  'المسيلة': 'OUA',
-  'مستغانم': 'ORN',
-  'تلمسان': 'ORN',
-  'البليدة': 'ALG',
-  'الشلف': 'ORN',
-  'سكيكدة': 'CST',
-  'جيجل': 'CST',
-};
-
-const getSourceCenterCode = (location: string): CenterCode => centerByWilaya[location] ?? 'ALG';
 
 const mediaFormatByType: Record<ContentType, string> = {
   video: 'video/mp4',
@@ -384,7 +321,6 @@ export const collections: Collection[] = [
     itemCount: 3200,
     publicPercent: 45,
     imageUrl: 'https://images.unsplash.com/photo-1461151304267-38535e780c79?w=600&h=400&fit=crop',
-    centerCoverage: ['ALG', 'CST', 'ORN'],
     semanticLinkDensity: 0.76,
   },
   {
@@ -393,7 +329,6 @@ export const collections: Collection[] = [
     itemCount: 5100,
     publicPercent: 60,
     imageUrl: 'https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=600&h=400&fit=crop',
-    centerCoverage: ['ALG', 'CST', 'ORN', 'OUA'],
     semanticLinkDensity: 0.71,
   },
   {
@@ -402,7 +337,6 @@ export const collections: Collection[] = [
     itemCount: 2800,
     publicPercent: 55,
     imageUrl: 'https://images.unsplash.com/photo-1511192336575-5a79af67a629?w=600&h=400&fit=crop',
-    centerCoverage: ['CST', 'ORN', 'OUA', 'BCH'],
     semanticLinkDensity: 0.68,
   },
   {
@@ -411,7 +345,6 @@ export const collections: Collection[] = [
     itemCount: 1500,
     publicPercent: 70,
     imageUrl: 'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=600&h=400&fit=crop',
-    centerCoverage: ['CST', 'OUA', 'BCH'],
     semanticLinkDensity: 0.63,
   },
   {
@@ -420,7 +353,6 @@ export const collections: Collection[] = [
     itemCount: 4200,
     publicPercent: 35,
     imageUrl: 'https://images.unsplash.com/photo-1461360370896-922624d12a74?w=600&h=400&fit=crop',
-    centerCoverage: ['ALG', 'CST', 'ORN', 'OUA', 'BCH'],
     semanticLinkDensity: 0.81,
   },
   {
@@ -429,7 +361,6 @@ export const collections: Collection[] = [
     itemCount: 8900,
     publicPercent: 50,
     imageUrl: 'https://images.unsplash.com/photo-1502318217862-aa4e294ba657?w=600&h=400&fit=crop',
-    centerCoverage: ['ALG', 'CST', 'ORN', 'OUA'],
     semanticLinkDensity: 0.66,
   },
   {
@@ -438,7 +369,6 @@ export const collections: Collection[] = [
     itemCount: 1200,
     publicPercent: 80,
     imageUrl: 'https://images.unsplash.com/photo-1539650116574-8efeb43e2750?w=600&h=400&fit=crop',
-    centerCoverage: ['ALG', 'CST', 'ORN', 'OUA', 'BCH'],
     semanticLinkDensity: 0.74,
   },
 ];
@@ -642,22 +572,22 @@ const baseArchiveItems: ArchiveItemSeed[] = [
   },
 ];
 
-const buildIsadgMetadata = (item: ArchiveItemSeed, centerCode: CenterCode): IsadgMetadata => ({
-  referenceCode: `DZ-ATH-${centerCode}-${item.date.slice(0, 4)}-${item.id.toUpperCase()}`,
+const buildIsadgMetadata = (item: ArchiveItemSeed): IsadgMetadata => ({
+  referenceCode: `DZ-ATH-${item.date.slice(0, 4)}-${item.id.toUpperCase()}`,
   levelOfDescription: 'item',
   extentAndMedium: extentByType[item.contentType],
   scopeAndContent: item.description,
   appraisal: 'تم تقييم المادة وفق سياسة الاقتناء الوطني للأصول الثقافية.',
   accruals: 'لا توجد إضافات متوقعة لهذا الوصف في النسخة الحالية.',
-  arrangement: 'مصنفة حسب الفئة التراثية ثم التاريخ ثم المؤسسة المصدر.',
+  arrangement: 'مصنفة حسب الفئة التراثية ثم التاريخ.',
 });
 
-const buildDublinCoreProfile = (item: ArchiveItemSeed, sourceInstitution: SourceInstitution): DublinCoreProfile => ({
-  creator: [sourceInstitution.name],
+const buildDublinCoreProfile = (item: ArchiveItemSeed): DublinCoreProfile => ({
+  creator: [],
   contributor: ['نظام أثر - فريق التقنين الدلالي'],
   subject: uniqueTerms([...item.keywords, item.category]),
   coverageTemporal: item.date.slice(0, 4),
-  coverageSpatial: [item.location, sourceInstitution.wilaya],
+  coverageSpatial: [item.location],
   issued: item.date,
   language: 'ar',
   format: mediaFormatByType[item.contentType],
@@ -697,22 +627,9 @@ const buildIdentitySymbolism = (item: ArchiveItemSeed): IdentitySymbolism => {
   };
 };
 
-const buildInstitutionalMetadata = (item: ArchiveItemSeed): InstitutionalMetadata => {
-  const sourceCode = getSourceCenterCode(item.location);
-  const sourceInstitution = centersByCode[sourceCode];
-
-  return {
-    sourceInstitution,
-    providerCatalogId: `${sourceCode}-${item.id.toUpperCase()}`,
-    crossCenterLinks: [],
-    rightsHolder: sourceInstitution.name,
-    licenseUri: item.accessLevel === 1 ? 'https://creativecommons.org/licenses/by-nc/4.0/' : undefined,
-  };
-};
-
-const buildIsoCitation = (item: ArchiveItemSeed, sourceInstitution: SourceInstitution): IsoCitation => ({
+const buildIsoCitation = (item: ArchiveItemSeed): IsoCitation => ({
   standard: 'ISO 690:2021',
-  formatted: `${sourceInstitution.name}. ${item.title}. أثر: النظام الأرشيفي الدلالي الموحد، ${item.location}، ${item.date}. [${item.contentType}].`,
+  formatted: `${item.title}. أثر: النظام الأرشيفي الدلالي الموحد، ${item.location}، ${item.date}. [${item.contentType}].`,
 });
 
 const buildLinkedAssets = (item: ArchiveItem, allItems: ArchiveItem[]): LinkedAsset[] => {
@@ -723,45 +640,28 @@ const buildLinkedAssets = (item: ArchiveItem, allItems: ArchiveItem[]): LinkedAs
   return related.map(candidate => ({
     targetItemId: candidate.id,
     relationshipType: candidate.category === item.category ? 'related' : 'part-of',
-    sourceCenterCode: candidate.institutional?.sourceInstitution.code,
     confidence: candidate.category === item.category ? 0.88 : 0.74,
   }));
 };
 
 const baseEnrichedItems: ArchiveItem[] = baseArchiveItems.map(item => {
-  const institutional = buildInstitutionalMetadata(item);
-
   return {
     ...item,
     semanticMetadata: buildSemanticMetadata(item),
-    isadg: buildIsadgMetadata(item, institutional.sourceInstitution.code),
-    dublinCore: buildDublinCoreProfile(item, institutional.sourceInstitution),
+    isadg: buildIsadgMetadata(item),
+    dublinCore: buildDublinCoreProfile(item),
     ontologyTags: buildOntologyTags(item),
     identitySymbolism: buildIdentitySymbolism(item),
-    isoCitation: buildIsoCitation(item, institutional.sourceInstitution),
-    institutional,
+    isoCitation: buildIsoCitation(item),
   };
 });
 
 export const archiveItems: ArchiveItem[] = baseEnrichedItems.map(item => {
   const linkedAssets = buildLinkedAssets(item, baseEnrichedItems);
-  const crossCenterLinks: InstitutionalCrossLink[] = linkedAssets
-    .filter(link => link.sourceCenterCode && link.sourceCenterCode !== item.institutional?.sourceInstitution.code)
-    .map(link => ({
-      linkedCenterCode: link.sourceCenterCode as CenterCode,
-      linkedItemId: link.targetItemId,
-      relationshipNote: 'ارتباط دلالي عابر للمراكز ضمن نفس السياق الأرشيفي.',
-    }));
 
   return {
     ...item,
     linkedAssets,
-    institutional: item.institutional
-      ? {
-          ...item.institutional,
-          crossCenterLinks,
-        }
-      : undefined,
   };
 });
 

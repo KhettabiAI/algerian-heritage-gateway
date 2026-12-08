@@ -47,7 +47,6 @@ const AdminPage = () => {
     { label: t('admin.isadgCoverage'), value: '82%' },
     { label: t('admin.dublinCoreCoverage'), value: '79%' },
     { label: t('admin.isoCitationCoverage'), value: '74%' },
-    { label: t('admin.crossCenterCoverage'), value: '69%' },
   ];
 
   return (
@@ -95,7 +94,7 @@ const AdminPage = () => {
 
           <div className="rounded-lg border border-border bg-card p-5 shadow-card mb-8">
             <h2 className="font-bold text-foreground mb-4">{t('admin.standardsCompliance')}</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {standardsStats.map((metric) => (
                 <div key={metric.label} className="rounded-md border border-border bg-muted/30 px-3 py-2">
                   <p className="text-xs text-muted-foreground">{metric.label}</p>

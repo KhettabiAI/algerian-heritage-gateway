@@ -123,12 +123,6 @@ const ItemDetailPage = () => {
               <div className="flex justify-between"><dt className="text-muted-foreground">{t('item.date')}</dt><dd>{item.date}</dd></div>
               <div className="flex justify-between"><dt className="text-muted-foreground">{t('item.region')}</dt><dd>{item.location}</dd></div>
               <div className="flex justify-between"><dt className="text-muted-foreground">{t('item.category')}</dt><dd>{item.category}</dd></div>
-              {item.institutional && (
-                <>
-                  <div className="flex justify-between"><dt className="text-muted-foreground">{t('item.sourceCenterCode')}</dt><dd>{item.institutional.sourceInstitution.code}</dd></div>
-                  <div className="flex justify-between gap-3"><dt className="text-muted-foreground shrink-0">{t('item.providerCatalogId')}</dt><dd className="text-end">{item.institutional.providerCatalogId}</dd></div>
-                </>
-              )}
               <div><dt className="text-muted-foreground mb-1">{t('item.keywords')}</dt><dd className="flex flex-wrap gap-1">{item.keywords.map(k => <span key={k} className="rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground">{k}</span>)}</dd></div>
               <div>
                 <dt className="text-muted-foreground mb-1">{t('item.thesaurusLinks')}</dt>
@@ -179,30 +173,6 @@ const ItemDetailPage = () => {
             <div className="mt-3"><AccessBadge level={item.accessLevel} /></div>
           </div>
 
-          {/* Source Institution */}
-          {item.institutional && (
-            <div className="rounded-lg border border-border bg-card p-5">
-              <h3 className="font-bold text-foreground text-sm mb-2">🏛 {t('item.sourceInstitution')}</h3>
-              <p className="text-sm text-foreground">{item.institutional.sourceInstitution.name}</p>
-              <p className="text-xs text-muted-foreground mt-1">
-                {t(`centers.${item.institutional.sourceInstitution.code}`)}
-              </p>
-
-              {item.institutional.crossCenterLinks.length > 0 && (
-                <div className="mt-4">
-                  <h4 className="text-xs font-semibold text-foreground mb-2">{t('item.crossCenterLinks')}</h4>
-                  <div className="space-y-1">
-                    {item.institutional.crossCenterLinks.map((link) => (
-                      <p key={`${link.linkedCenterCode}-${link.linkedItemId}`} className="rounded-md bg-muted/40 px-2 py-1 text-xs text-foreground">
-                        {t(`centers.${link.linkedCenterCode}`)} • {link.linkedItemId}
-                      </p>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
-
           {/* Standards */}
           {(item.isadg || item.dublinCore) && (
             <div className="rounded-lg border border-border bg-card p-5">
@@ -225,7 +195,9 @@ const ItemDetailPage = () => {
                 <div>
                   <h4 className="text-xs font-semibold text-foreground mb-2">{t('item.dublinCore')}</h4>
                   <dl className="space-y-1 text-xs">
-                    <div className="flex justify-between gap-3"><dt className="text-muted-foreground">{t('item.dcCreator')}</dt><dd className="text-end">{item.dublinCore.creator.join('، ')}</dd></div>
+                    {item.dublinCore.creator.length > 0 && (
+                      <div className="flex justify-between gap-3"><dt className="text-muted-foreground">{t('item.dcCreator')}</dt><dd className="text-end">{item.dublinCore.creator.join('، ')}</dd></div>
+                    )}
                     <div className="flex justify-between gap-3"><dt className="text-muted-foreground">{t('item.dcContributor')}</dt><dd className="text-end">{item.dublinCore.contributor.join('، ')}</dd></div>
                     <div className="flex justify-between gap-3"><dt className="text-muted-foreground">{t('item.dcSubject')}</dt><dd className="text-end">{item.dublinCore.subject.join('، ')}</dd></div>
                     <div className="flex justify-between gap-3"><dt className="text-muted-foreground">{t('item.dcCoverageTemporal')}</dt><dd className="text-end">{item.dublinCore.coverageTemporal}</dd></div>

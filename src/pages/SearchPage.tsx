@@ -2,7 +2,7 @@ import { useState, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Search, SlidersHorizontal, X } from 'lucide-react';
 import ItemCard from '@/components/ItemCard';
-import { archiveItems, algerianWilayas, culturalCategories, archivalCenters } from '@/data/mockData';
+import { archiveItems, algerianWilayas, culturalCategories } from '@/data/mockData';
 import type { ContentType, AccessLevel } from '@/data/mockData';
 
 const SearchPage = () => {
@@ -11,7 +11,6 @@ const SearchPage = () => {
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [contentTypes, setContentTypes] = useState<ContentType[]>([]);
   const [accessLevel, setAccessLevel] = useState<AccessLevel | null>(null);
-  const [sourceCenter, setSourceCenter] = useState('');
   const [region, setRegion] = useState('');
   const [category, setCategory] = useState('');
   const [sortBy, setSortBy] = useState('date');
@@ -39,7 +38,6 @@ const SearchPage = () => {
           i.semanticMetadata.inquiryPrompts.some(prompt => prompt.includes(q)) ||
           i.semanticMetadata.semanticNormalizationNote.includes(q) ||
           i.semanticMetadata.thesaurusLinks.some(link => link.term.includes(q) || link.source.includes(q)) ||
-          i.institutional?.sourceInstitution.name.includes(q) ||
           i.ontologyTags?.some(tag => tag.label.includes(q) || tag.identifier.includes(q)) ||
           i.linkedAssets?.some(link => link.targetItemId.includes(q))
         );
@@ -47,13 +45,12 @@ const SearchPage = () => {
     }
     if (contentTypes.length) filtered = filtered.filter(i => contentTypes.includes(i.contentType));
     if (accessLevel) filtered = filtered.filter(i => i.accessLevel === accessLevel);
-    if (sourceCenter) filtered = filtered.filter(i => i.institutional?.sourceInstitution.code === sourceCenter);
     if (region) filtered = filtered.filter(i => i.location === region);
     if (category) filtered = filtered.filter(i => i.category === category);
     if (sortBy === 'date') filtered = [...filtered].sort((a, b) => a.date.localeCompare(b.date));
     if (sortBy === 'newest') filtered = [...filtered].sort((a, b) => b.date.localeCompare(a.date));
     return filtered;
-  }, [query, contentTypes, accessLevel, sourceCenter, region, category, sortBy]);
+  }, [query, contentTypes, accessLevel, region, category, sortBy]);
 
   const ctOptions: { key: ContentType; label: string }[] = [
     { key: 'video', label: t('contentTypes.video') },
@@ -89,17 +86,6 @@ const SearchPage = () => {
             </label>
           ))}
         </div>
-      </div>
-
-      {/* Region */}
-      <div>
-        <h4 className="font-semibold text-foreground text-sm mb-3">{t('search.sourceCenter')}</h4>
-        <select value={sourceCenter} onChange={e => setSourceCenter(e.target.value)} className="w-full rounded-md border border-border bg-card px-3 py-2 text-sm text-foreground">
-          <option value="">{t('search.allCenters')}</option>
-          {archivalCenters.map(center => (
-            <option key={center.code} value={center.code}>{t(`centers.${center.code}`)}</option>
-          ))}
-        </select>
       </div>
 
       {/* Region */}
@@ -143,7 +129,7 @@ const SearchPage = () => {
         </button>
       </div>
 
-      <p className="text-xs text-muted-foreground mb-4">{t('search.federatedHint')}</p>
+      <p className="text-xs text-muted-foreground mb-4">{t('search.searchHint')}</p>
 
       <div className="flex gap-6">
         {/* Sidebar Filters - Desktop */}

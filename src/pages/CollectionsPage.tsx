@@ -21,8 +21,7 @@ const CollectionsPage = () => {
                 <span>{col.publicPercent}% {t('sections.publicPercent')}</span>
               </div>
               <div className="mt-3 text-primary-foreground/80 text-xs">
-                <p>{t('collections.centerCoverage')}: {col.centerCoverage.map(code => t(`centers.${code}`)).join('، ')}</p>
-                <p className="mt-1">{t('collections.semanticLinkDensity')}: {Math.round(col.semanticLinkDensity * 100)}%</p>
+                <p>{t('collections.semanticLinkDensity')}: {Math.round(col.semanticLinkDensity * 100)}%</p>
               </div>
             </div>
           </Link>
