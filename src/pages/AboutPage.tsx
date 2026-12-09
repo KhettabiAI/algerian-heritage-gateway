@@ -43,10 +43,10 @@ const AboutPage = () => {
   ];
 
   const comparisonRows = [
-    { dimension: t('about.compRow1Dim'), current: t('about.compRow1Current'), athar: t('about.compRow1Athar') },
-    { dimension: t('about.compRow3Dim'), current: t('about.compRow3Current'), athar: t('about.compRow3Athar') },
-    { dimension: t('about.compRow4Dim'), current: t('about.compRow4Current'), athar: t('about.compRow4Athar') },
-    { dimension: t('about.compRow5Dim'), current: t('about.compRow5Current'), athar: t('about.compRow5Athar') },
+    { dimension: t('about.compRow1Dim'), current: t('about.compRow1Current'), irth: t('about.compRow1Irth') },
+    { dimension: t('about.compRow3Dim'), current: t('about.compRow3Current'), irth: t('about.compRow3Irth') },
+    { dimension: t('about.compRow4Dim'), current: t('about.compRow4Current'), irth: t('about.compRow4Irth') },
+    { dimension: t('about.compRow5Dim'), current: t('about.compRow5Current'), irth: t('about.compRow5Irth') },
   ];
 
   const references = [
@@ -192,7 +192,7 @@ const AboutPage = () => {
               <tr>
                 <th className="px-4 py-3 text-start font-semibold text-foreground">{t('about.comparisonDimension')}</th>
                 <th className="px-4 py-3 text-start font-semibold text-foreground">{t('about.comparisonCurrent')}</th>
-                <th className="px-4 py-3 text-start font-semibold text-foreground">{t('about.comparisonAthar')}</th>
+                <th className="px-4 py-3 text-start font-semibold text-foreground">{t('about.comparisonIrth')}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border bg-card">
@@ -200,7 +200,7 @@ const AboutPage = () => {
                 <tr key={row.dimension}>
                   <td className="px-4 py-3 font-medium text-foreground">{row.dimension}</td>
                   <td className="px-4 py-3 text-muted-foreground">{row.current}</td>
-                  <td className="px-4 py-3 text-muted-foreground">{row.athar}</td>
+                  <td className="px-4 py-3 text-muted-foreground">{row.irth}</td>
                 </tr>
               ))}
             </tbody>

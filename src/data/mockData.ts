@@ -39,7 +39,7 @@ export interface DublinCoreProfile {
 }
 
 export interface OntologyTag {
-  namespace: 'athar' | 'wikidata' | 'unesco';
+  namespace: 'irth' | 'wikidata' | 'unesco';
   identifier: string;
   label: string;
   confidence: number;
@@ -584,7 +584,7 @@ const buildIsadgMetadata = (item: ArchiveItemSeed): IsadgMetadata => ({
 
 const buildDublinCoreProfile = (item: ArchiveItemSeed): DublinCoreProfile => ({
   creator: [],
-  contributor: ['نظام أثر - فريق التقنين الدلالي'],
+  contributor: ['نظام إرث - فريق التقنين الدلالي'],
   subject: uniqueTerms([...item.keywords, item.category]),
   coverageTemporal: item.date.slice(0, 4),
   coverageSpatial: [item.location],
@@ -596,8 +596,8 @@ const buildDublinCoreProfile = (item: ArchiveItemSeed): DublinCoreProfile => ({
 const buildOntologyTags = (item: ArchiveItemSeed): OntologyTag[] => {
   const baseTerms = uniqueTerms([item.category, ...item.keywords.slice(0, 2)]);
   return baseTerms.map((label, index) => ({
-    namespace: 'athar',
-    identifier: `ATHAR:${item.id.toUpperCase()}:${index + 1}`,
+    namespace: 'irth',
+    identifier: `IRTH:${item.id.toUpperCase()}:${index + 1}`,
     label,
     confidence: 0.82,
   }));
@@ -629,7 +629,7 @@ const buildIdentitySymbolism = (item: ArchiveItemSeed): IdentitySymbolism => {
 
 const buildIsoCitation = (item: ArchiveItemSeed): IsoCitation => ({
   standard: 'ISO 690:2021',
-  formatted: `${item.title}. أثر: النظام الأرشيفي الدلالي الموحد، ${item.location}، ${item.date}. [${item.contentType}].`,
+  formatted: `${item.title}. إرث: النظام الأرشيفي الدلالي الموحد، ${item.location}، ${item.date}. [${item.contentType}].`,
 });
 
 const buildLinkedAssets = (item: ArchiveItem, allItems: ArchiveItem[]): LinkedAsset[] => {
