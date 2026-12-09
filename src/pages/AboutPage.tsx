@@ -104,6 +104,7 @@ const AboutPage = () => {
         <ul className="list-disc space-y-2 ps-5 text-sm text-foreground">
           <li>{t('about.legalRef1')}</li>
           <li>{t('about.legalRef2')}</li>
+          <li>{t('about.legalRef3')}</li>
         </ul>
       </section>
 
